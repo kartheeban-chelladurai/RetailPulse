@@ -4,6 +4,11 @@ Retail sales analytics built for CS5402 Big Data Analytics. A Hadoop Streaming j
 
 **The dataset is synthetic.** A Python script generates it with a fixed seed (42) and dates from 1 to 7 December 2026. It does not describe any real business.
 
+## Live sites
+
+- React: https://retailpulse-w9d.pages.dev
+- Streamlit: https://retailpulse-cs5402-dashboard.streamlit.app (sleeps when idle, so the first visit may need a wake-up click)
+
 ## Architecture
 
 ```mermaid

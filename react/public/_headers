@@ -1,0 +1,3 @@
+# Cloudflare compresses text/plain but not text/csv.
+/sales.csv
+  Content-Type: text/plain; charset=utf-8
