@@ -1,0 +1,4 @@
+# Keep data files byte-for-byte identical (sales.csv uses CRLF) on every OS.
+*.csv -text
+results.txt -text
+*.png binary
