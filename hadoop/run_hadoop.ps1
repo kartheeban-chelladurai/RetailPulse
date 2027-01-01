@@ -17,9 +17,10 @@ if (-not $jar) { throw "Hadoop Streaming JAR not found under $root." }
 $fs = (hdfs getconf -confKey fs.defaultFS | Select-Object -Last 1).Trim()
 $output = "/retail/output-$(Get-Date -Format 'yyyyMMdd-HHmmss-fff')"
 
-hdfs dfs -mkdir -p /retail/input
-if ($LASTEXITCODE -ne 0) { throw "Cannot reach HDFS. Check that it is running." }
-hdfs dfs -put -f $csv /retail/input/
+# "hadoop fs", not "hdfs dfs": on Windows hdfs.cmd returns 0 even when it fails.
+hadoop fs -mkdir -p /retail/input
+if ($LASTEXITCODE -ne 0) { throw "Cannot reach HDFS. Start it with start-dfs.cmd, wait for it to leave safe mode, then retry." }
+hadoop fs -put -f $csv /retail/input/
 if ($LASTEXITCODE -ne 0) { throw "Upload to HDFS failed." }
 
 $jobArgs = @(
@@ -35,8 +36,8 @@ $jobArgs = @(
 hadoop @jobArgs
 if ($LASTEXITCODE -ne 0) { throw "MapReduce failed." }
 
-hdfs dfs -test -e "$output/_SUCCESS"
+hadoop fs -test -e "$output/_SUCCESS"
 if ($LASTEXITCODE -ne 0) { throw "Missing _SUCCESS in $output." }
-hdfs dfs -get -f "$output/part-00000" "$here/results.txt"
+hadoop fs -get -f "$output/part-00000" "$here/results.txt"
 if ($LASTEXITCODE -ne 0) { throw "Download of results failed." }
 Get-Content "$here/results.txt" | Select-String "^TOTAL\|"
